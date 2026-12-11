@@ -1062,6 +1062,28 @@
       color: var(--muted);
     }
 
+    .sim-contact-notice {
+      display: none;
+      background: var(--ice);
+      border: 1.5px solid var(--line);
+      border-left: 4px solid var(--blue);
+      border-radius: 14px;
+      padding: 18px 20px;
+      color: var(--navy);
+    }
+    .sim-contact-notice.visible { display: block; }
+    .sim-contact-notice b {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .sim-contact-notice p {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
     .sim-inputs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1870,7 +1892,7 @@
             <div class="sim-sub-pills" id="simSubPills"></div>
           </div>
 
-          <div class="slider-block">
+          <div class="slider-block" id="amountBlock">
             <div class="slider-head">
               <label for="amountRange" id="amountLabel">Valor desejado</label>
               <span class="slider-val" id="amountDisplay">R$ 80.000</span>
@@ -1892,6 +1914,11 @@
               <span id="termMin">12 meses</span>
               <span id="termMax">60 meses</span>
             </div>
+          </div>
+
+          <div class="sim-contact-notice" id="simContactNotice">
+            <b id="simContactTitle">Atendimento direto com o Marcos</b>
+            <p id="simContactDesc">Esta modalidade é avaliada caso a caso. Preencha seu nome e cidade abaixo (opcional) e clique no botão do WhatsApp para falar diretamente com o Marcos.</p>
           </div>
 
           <div>
@@ -1935,7 +1962,7 @@
           <div class="sum-cta-wrap">
             <a href="#" target="_blank" rel="noopener" class="btn btn-wa" id="simSendWa">
               <svg><use href="#waIcon"/></svg>
-              Receber simulação real no WhatsApp
+              <span id="simSendWaText">Receber simulação real no WhatsApp</span>
             </a>
             <div class="sum-trust">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
@@ -2094,8 +2121,8 @@
           <p>Sim! Atuamos tanto com carros de passeio e utilitários quanto com caminhões, ônibus e frotas pesadas, além de operações de crédito com garantia de veículo.</p>
         </details>
         <details class="faq-item">
-          <summary>Vocês também oferecem cartas de consórcio já contempladas?<span class="faq-plus">+</span></summary>
-          <p>Sim. Trabalhamos com abertura de novas cotas planejadas e também com compra e venda de cartas contempladas para imóveis e veículos, com total segurança documental.</p>
+          <summary>Vocês trabalham com cartas de consórcio contempladas, canceladas ou em andamento?<span class="faq-plus">+</span></summary>
+          <p>Sim! Trabalhamos com abertura de novas cotas planejadas, venda de cartas contempladas (de R$ 10 mil a R$ 10 milhões) e também com <strong>compra de cartas de consórcio contempladas, canceladas ou em andamento</strong> mediante contato e análise documental segura.</p>
         </details>
         <details class="faq-item">
           <summary>Quais tipos de seguros posso cotar com a MAScred?<span class="faq-plus">+</span></summary>
@@ -2378,8 +2405,23 @@
         waMsg: 'Olá, Marcos! Vim pelo site da MAScred e gostaria de cotar um Seguro.',
         sim: {
           mode: 'insurance',
-          modalities: ['Seguro Auto / Moto', 'Seguro Residencial', 'Seguro de Vida', 'Seguro Empresarial'],
+          modalities: ['Seguro Auto / Moto', 'Seguro Residencial', 'Seguro de Vida', 'Seguro Empresarial', 'Demais Seguros'],
           min: 30000, max: 600000, step: 10000, def: 90000,
+          modalityOverrides: {
+            'Demais Seguros': {
+              mode: 'contact',
+              contactTitle: 'Demais Seguros — Atendimento Direto',
+              contactDesc: 'Cotamos diversos outros ramos sob medida (equipamentos, viagem, garantia, fiança, saúde, responsabilidade civil e mais). Entre em contato direto com o Marcos pelo WhatsApp.',
+              sumValLabel: 'Atendimento',
+              sumValText: 'Sob consulta',
+              sumTermLabel: 'Ramo',
+              sumTermText: 'Demais seguros',
+              estLabel: 'Cotação personalizada com especialista',
+              estValue: 'Entrar em contato',
+              ctaText: 'Falar sobre demais seguros no WhatsApp',
+              note: 'Entre em contato direto com o Marcos pelo WhatsApp e informe o seguro que precisa cotar. Buscamos a melhor cobertura nas principais seguradoras.'
+            }
+          },
           note: 'Cotamos simultaneamente nas melhores seguradoras do mercado para encontrar a melhor cobertura e franquia para o seu perfil.'
         }
       },
@@ -2387,24 +2429,49 @@
         key: 'consorcio',
         num: '04',
         name: 'Consórcio Sob Medida',
-        short: 'Novas cotas e contempladas',
+        short: 'Novas cotas, contempladas e compra',
         badge: '0% de Juros',
         kicker: 'MASCRED · SOLUÇÃO 04',
         title: 'Conquiste sem pagar juros com estratégia inteligente de contemplação',
-        desc: 'Trabalhamos com novas cotas planejadas e também com cartas já contempladas para imóveis, carros e pesados, acompanhando cada assembleia de perto.',
+        desc: 'Trabalhamos com novas cotas planejadas, cartas já contempladas (de R$ 10 mil a R$ 10 milhões) e compra de cartas contempladas, canceladas ou em andamento.',
         img: 'img/consorcio.jpg',
         bullets: [
           '0% de juros bancários — apenas taxa de administração diluída',
-          'Cartas novas e compra/venda de cartas já contempladas',
-          'Análise real de grupos e estratégia para lance livre, fixo ou embutido',
-          'Possibilidade de usar FGTS em consórcio imobiliário'
+          'Novas cotas para veículos (até 100 meses) e imóveis (até 200 meses)',
+          'Cartas contempladas de R$ 10 mil a R$ 10 milhões com segurança documental',
+          'Compra de carta de consórcio contemplada, cancelada ou em andamento mediante contato'
         ],
         waMsg: 'Olá, Marcos! Vim pelo site da MAScred e quero simular uma carta de Consórcio.',
         sim: {
           mode: 'consorcio',
-          modalities: ['Nova Cota · Imóvel', 'Nova Cota · Veículo', 'Carta Contemplada'],
+          modalities: ['Nova Cota · Imóvel', 'Nova Cota · Veículo', 'Carta Contemplada', 'Compra de Carta (Contemplada, Cancelada ou em Andamento)'],
           min: 40000, max: 1000000, step: 10000, def: 200000,
-          tMin: 48, tMax: 200, tStep: 12, tDef: 150,
+          tMin: 40, tMax: 200, tStep: 10, tDef: 180,
+          modalityOverrides: {
+            'Nova Cota · Veículo': {
+              min: 10000, max: 500000, step: 5000, def: 80000,
+              tMin: 20, tMax: 100, tStep: 5, tDef: 80,
+              note: 'Consórcio de veículos sem juros (de R$ 10.000 em até 100 meses). O Marcos envia os melhores grupos e médias de lance.'
+            },
+            'Carta Contemplada': {
+              min: 10000, max: 10000000, step: 10000, def: 200000,
+              tMin: 40, tMax: 200, tStep: 10, tDef: 150,
+              note: 'Cartas contempladas disponíveis de R$ 10.000 a R$ 10.000.000. O Marcos consulta o estoque atualizado com entrada e saldo devedor.'
+            },
+            'Compra de Carta (Contemplada, Cancelada ou em Andamento)': {
+              mode: 'contact',
+              contactTitle: 'Compra de Carta de Consórcio — Mediante Contato',
+              contactDesc: 'Compramos cartas de consórcio contempladas, canceladas ou em andamento com avaliação rápida e transparente. Clique no botão do WhatsApp para falar com o Marcos.',
+              sumValLabel: 'Situação da carta',
+              sumValText: 'Todas as situações',
+              sumTermLabel: 'Análise',
+              sumTermText: 'Mediante contato',
+              estLabel: 'Avaliação e proposta direta',
+              estValue: 'Entrar em contato',
+              ctaText: 'Avaliar minha carta no WhatsApp',
+              note: 'Avaliamos e compramos cartas de consórcio contempladas, canceladas ou em andamento mediante contato direto com o Marcos.'
+            }
+          },
           adminTotal: 0.16,
           note: 'Estimativa de consórcio sem juros (considerando taxa média de administração diluída). O Marcos envia os melhores grupos e médias de lance.'
         }
@@ -2421,7 +2488,7 @@
         img: 'img/consignado.jpg',
         bullets: [
           'Taxas significativamente menores que empréstimo pessoal ou cartão',
-          'Atendimento dedicado para INSS, servidores públicos e CLT',
+          'Atendimento dedicado para INSS (até 108 meses), servidores públicos e CLT (até 60 meses)',
           'Contratação segura, sem burocracia e com orientação passo a passo',
           'Ideal para organizar finanças, quitar dívidas caras ou realizar projetos'
         ],
@@ -2430,7 +2497,21 @@
           mode: 'credit',
           modalities: ['Aposentado / Pensionista INSS', 'Servidor Público', 'Trabalhador CLT'],
           min: 5000, max: 150000, step: 1000, def: 20000,
-          tMin: 12, tMax: 84, tStep: 6, tDef: 60,
+          tMin: 12, tMax: 108, tStep: 6, tDef: 84,
+          modalityOverrides: {
+            'Aposentado / Pensionista INSS': {
+              tMin: 12, tMax: 108, tStep: 6, tDef: 84,
+              note: 'Consignado INSS em até 108 meses com taxas reduzidas. Consultamos sua margem e os bancos com menor taxa disponível hoje.'
+            },
+            'Servidor Público': {
+              tMin: 12, tMax: 96, tStep: 6, tDef: 72,
+              note: 'Estimativa ilustrativa com taxa de referência do consignado para servidores públicos. Consultamos os melhores bancos para o seu órgão.'
+            },
+            'Trabalhador CLT': {
+              tMin: 12, tMax: 60, tStep: 6, tDef: 48,
+              note: 'Consignado CLT em até 60 meses com taxas reduzidas e desconto em folha. Consultamos sua margem e os bancos disponíveis hoje.'
+            }
+          },
           rateMonthly: 0.0166,
           note: 'Estimativa ilustrativa com taxa de referência do consignado. Consultamos sua margem e os bancos com menor taxa disponível hoje.'
         }
@@ -2510,9 +2591,14 @@
     // 4. INTERACTIVE SIMULATOR ENGINE
     const simServiceGrid = document.getElementById('simServiceGrid');
     const simSubPills = document.getElementById('simSubPills');
+    const amountBlock = document.getElementById('amountBlock');
     const amountRange = document.getElementById('amountRange');
     const termRange = document.getElementById('termRange');
     const termBlock = document.getElementById('termBlock');
+    const simContactNotice = document.getElementById('simContactNotice');
+    const simContactTitle = document.getElementById('simContactTitle');
+    const simContactDesc = document.getElementById('simContactDesc');
+    const simSendWaText = document.getElementById('simSendWaText');
     const leadName = document.getElementById('leadName');
     const leadCity = document.getElementById('leadCity');
 
@@ -2529,6 +2615,12 @@
       maximumFractionDigits: 0
     }).format(v);
 
+    function snapValue(val, min, max, step) {
+      const clamped = Math.min(max, Math.max(min, val));
+      const steps = Math.round((clamped - min) / step);
+      return Math.min(max, min + steps * step);
+    }
+
     SERVICES.forEach((s) => {
       const btn = document.createElement('button');
       btn.className = 'sim-opt';
@@ -2544,16 +2636,27 @@
     }
 
     function applySimSliders(cfg, resetToDefault) {
-      // Configure Amount slider
-      document.getElementById('simSubLabel').textContent = cfg.mode === 'insurance' ? '2. Ramo do seguro' : '2. Modalidade';
+      document.getElementById('simSubLabel').textContent = (cfg.mode === 'insurance' || (simState.key === 'seguros')) ? '2. Ramo do seguro' : '2. Modalidade';
+
+      if (cfg.mode === 'contact') {
+        amountBlock.style.display = 'none';
+        termBlock.style.display = 'none';
+        simContactNotice.classList.add('visible');
+        simContactTitle.textContent = cfg.contactTitle || 'Atendimento direto com o Marcos';
+        simContactDesc.textContent = cfg.contactDesc || 'Entre em contato direto pelo WhatsApp para atendimento personalizado.';
+        return;
+      }
+
+      simContactNotice.classList.remove('visible');
+      amountBlock.style.display = 'flex';
       document.getElementById('amountLabel').textContent = cfg.mode === 'insurance' ? 'Valor aproximado do bem / cobertura' : 'Valor desejado do crédito';
       amountRange.min = cfg.min;
       amountRange.max = cfg.max;
       amountRange.step = cfg.step;
       if (resetToDefault) {
-        simState.amount = cfg.def;
+        simState.amount = snapValue(cfg.def, cfg.min, cfg.max, cfg.step);
       } else {
-        simState.amount = Math.min(cfg.max, Math.max(cfg.min, simState.amount));
+        simState.amount = snapValue(simState.amount, cfg.min, cfg.max, cfg.step);
       }
       amountRange.value = simState.amount;
       document.getElementById('amountMin').textContent = brl(cfg.min);
@@ -2568,7 +2671,9 @@
         termRange.max = cfg.tMax;
         termRange.step = cfg.tStep;
         if (resetToDefault || simState.term > cfg.tMax || simState.term < cfg.tMin) {
-          simState.term = cfg.tDef || cfg.tMax;
+          simState.term = snapValue(cfg.tDef || cfg.tMax, cfg.tMin, cfg.tMax, cfg.tStep);
+        } else {
+          simState.term = snapValue(simState.term, cfg.tMin, cfg.tMax, cfg.tStep);
         }
         termRange.value = simState.term;
         document.getElementById('termMin').textContent = cfg.tMin + ' meses';
@@ -2593,12 +2698,8 @@
           simState.modality = mod;
           [...simSubPills.children].forEach((x) => x.classList.toggle('active', x === p));
           const modCfg = getActiveSimCfg(s, mod);
-          const hasTermOverride = Boolean(s.sim.modalityOverrides && s.sim.modalityOverrides[mod] && s.sim.modalityOverrides[mod].tDef);
-          applySimSliders(modCfg, false);
-          if (hasTermOverride) {
-            simState.term = modCfg.tDef;
-            termRange.value = simState.term;
-          }
+          const ov = (s.sim.modalityOverrides && s.sim.modalityOverrides[mod]) || {};
+          applySimSliders(modCfg, Boolean(ov.def || ov.tDef));
           renderSimSummary();
         });
         simSubPills.appendChild(p);
@@ -2611,13 +2712,24 @@
 
     function computeEstimate(s, amount, term) {
       const cfg = getActiveSimCfg(s, simState.modality);
+      if (cfg.mode === 'contact') {
+        return {
+          label: cfg.estLabel || 'Atendimento direto com especialista',
+          value: cfg.estValue || 'Entrar em contato',
+          termLabel: cfg.sumTermLabel || 'Análise',
+          termValue: cfg.sumTermText || 'Mediante contato',
+          valLabel: cfg.sumValLabel || 'Modalidade',
+          valText: cfg.sumValText || 'Sob consulta'
+        };
+      }
       if (cfg.mode === 'insurance') {
         return {
           label: 'Cotação personalizada multissecuradora',
           value: 'Sob consulta rápida',
           termLabel: 'Vigência padrão',
           termValue: '12 meses',
-          valLabel: 'Bem / Cobertura'
+          valLabel: 'Bem / Cobertura',
+          valText: brl(amount)
         };
       }
       if (cfg.mode === 'consorcio') {
@@ -2628,7 +2740,8 @@
           value: `~ ${brl(monthly)}/mês`,
           termLabel: 'Prazo escolhido',
           termValue: `${term} meses`,
-          valLabel: 'Carta de crédito'
+          valLabel: 'Carta de crédito',
+          valText: brl(amount)
         };
       }
       // Standard PMT formula for credit reference
@@ -2639,7 +2752,8 @@
         value: `~ ${brl(Math.round(pmt))}/mês`,
         termLabel: 'Prazo escolhido',
         termValue: `${term} meses`,
-        valLabel: 'Valor do crédito'
+        valLabel: 'Valor do crédito',
+        valText: brl(amount)
       };
     }
 
@@ -2654,28 +2768,35 @@
       document.getElementById('sumService').textContent = s.name;
       document.getElementById('sumModality').textContent = simState.modality;
       document.getElementById('sumValLabel').textContent = est.valLabel;
-      document.getElementById('sumAmount').textContent = brl(simState.amount);
+      document.getElementById('sumAmount').textContent = est.valText;
       document.getElementById('sumTermLabel').textContent = est.termLabel;
       document.getElementById('sumTerm').textContent = est.termValue;
       document.getElementById('sumEstLabel').textContent = est.label;
       document.getElementById('sumInstallment').textContent = est.value;
       document.getElementById('sumNote').textContent = cfg.note;
+      simSendWaText.textContent = cfg.ctaText || 'Receber simulação real no WhatsApp';
 
       // Build clean structured WhatsApp message
       const nameTxt = leadName.value.trim();
       const cityTxt = leadCity.value.trim();
-      const lines = [
-        `Olá, Marcos! Fiz uma simulação no site da MAScred:`,
-        `• Solução: ${s.name}`,
-        `• Modalidade: ${simState.modality}`,
-        `• ${est.valLabel}: ${brl(simState.amount)}`
-      ];
-      if (s.sim.mode !== 'insurance') {
+      const lines = cfg.mode === 'contact'
+        ? [
+            `Olá, Marcos! Vim pelo site da MAScred e gostaria de entrar em contato:`,
+            `• Solução: ${s.name}`,
+            `• Assunto: ${simState.modality}`
+          ]
+        : [
+            `Olá, Marcos! Fiz uma simulação no site da MAScred:`,
+            `• Solução: ${s.name}`,
+            `• Modalidade: ${simState.modality}`,
+            `• ${est.valLabel}: ${brl(simState.amount)}`
+          ];
+      if (cfg.mode !== 'insurance' && cfg.mode !== 'contact') {
         lines.push(`• Prazo desejado: ${simState.term} meses`);
       }
       if (nameTxt) lines.push(`• Nome: ${nameTxt}`);
       if (cityTxt) lines.push(`• Cidade: ${cityTxt}`);
-      lines.push(`Pode montar as melhores condições para mim?`);
+      lines.push(cfg.mode === 'contact' ? `Pode me passar mais informações?` : `Pode montar as melhores condições para mim?`);
 
       document.getElementById('simSendWa').href = WA_BASE + encodeURIComponent(lines.join('\n'));
     }
