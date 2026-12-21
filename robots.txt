@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mascred.com.br/sitemap.xml

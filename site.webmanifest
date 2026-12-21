@@ -1,0 +1,10 @@
+{
+  "name": "MAScred Soluções Financeiras",
+  "short_name": "MAScred",
+  "description": "Financiamento de veículos e imóveis, crédito com garantia de imóvel, consórcios, cartas contempladas, seguros e consignado com atendimento nacional.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#04102E",
+  "theme_color": "#0A2463",
+  "lang": "pt-BR"
+}
